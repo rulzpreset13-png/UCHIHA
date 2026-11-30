@@ -26,29 +26,31 @@
     --dark: #ffffff;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; user-select: none; }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
   body { background-color: var(--bg-body); height: 100vh; overflow: hidden; position: relative; color: var(--text-main); transition: background 0.3s; }
   
   .screen { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; overflow-y: auto; padding-bottom: 115px; z-index: 10; background: var(--bg-body); }
-  .screen.active { display: block; animation: fadeIn 0.3s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .screen.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
   /* INTRO */
   #intro-screen { position: fixed; inset: 0; background: #000; justify-content: center; align-items: center; z-index: 9999; padding-bottom: 0; overflow: hidden; display: none; }
   #intro-screen.active { display: flex !important; }
-  #intro-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-  .btn-skip { position: absolute; bottom: 40px; right: 20px; z-index: 10; background: rgba(0,0,0,0.6); border: 2px solid white; color: white; padding: 12px 25px; border-radius: 30px; font-weight: bold; backdrop-filter: blur(5px); cursor: pointer; font-family: 'Orbitron'; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+  #intro-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none; }
+  .btn-skip { position: absolute; bottom: 40px; right: 20px; z-index: 20; background: rgba(0,0,0,0.75); border: 2px solid white; color: white; padding: 12px 25px; border-radius: 30px; font-weight: bold; backdrop-filter: blur(5px); cursor: pointer; font-family: 'Orbitron'; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
 
   /* LOGIN */
-  #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; background-size: cover; background-position: center; }
-  #login-screen::before { content: ''; position: absolute; inset: 0; background: rgba(10, 17, 40, 0.85); z-index: -1; }
-  .login-card { background: var(--bg-card); width: 90%; max-width: 380px; border-radius: 20px; padding: 30px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+  #login-screen { flex-direction: column; justify-content: center; align-items: center; background-size: cover; background-position: center; padding-bottom: 20px; }
+  #login-screen.active { display: flex !important; }
+  #login-screen::before { content: ''; position: absolute; inset: 0; background: rgba(10, 17, 40, 0.85); z-index: -1; pointer-events: none; }
+  .login-card { background: var(--bg-card); width: 90%; max-width: 380px; border-radius: 20px; padding: 30px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; position: relative; z-index: 5; }
   .login-card h2 { color: var(--text-main); font-size: 22px; margin-bottom: 5px; font-family: 'Orbitron', sans-serif; }
   .login-card p { color: var(--text-muted); font-size: 13px; margin-bottom: 25px; }
-  .input-group { background: var(--bg-body); border-radius: 10px; display: flex; align-items: center; padding: 15px; margin-bottom: 15px; border: 1px solid #e1e8f0; }
-  .input-group i { color: #6b7c93; margin-right: 15px; }
+  .input-group { background: var(--bg-body); border-radius: 10px; display: flex; align-items: center; padding: 14px 15px; margin-bottom: 15px; border: 1.5px solid #cbd5e1; }
+  .input-group:focus-within { border-color: var(--primary); }
+  .input-group i { color: #6b7c93; margin-right: 12px; }
   .input-group input { border: none; background: transparent; outline: none; font-size: 15px; width: 100%; color: var(--text-main); user-select: text; }
-  .btn-primary { background: var(--primary); color: white; width: 100%; padding: 16px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Orbitron'; box-shadow: 0 5px 0 #0a257a; transition: transform 0.1s; }
+  .btn-primary { background: var(--primary); color: white; width: 100%; padding: 16px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Orbitron'; box-shadow: 0 5px 0 #0a257a; transition: transform 0.1s; position: relative; z-index: 5; }
   .btn-primary:active { transform: translateY(2px); }
   .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
   .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); width: 100%; padding: 14px; border-radius: 10px; font-weight: 700; margin-top: 15px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Orbitron'; }
@@ -260,7 +262,7 @@
   .admin-card { background: var(--bg-card); border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-left: 4px solid var(--primary); }
   .admin-card-info h4 { font-size: 14px; color: var(--text-main); margin-bottom: 4px; }
   .admin-card-info p { font-size: 12px; color: var(--text-muted); font-family: monospace; margin-bottom: 10px; }
-  .admin-btns { display: flex; gap: 10px; }
+  .admin-btns { display: flex; gap: 10px; flex-wrap: wrap; }
   .btn-admin { padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; border: none; color: white; cursor: pointer; }
   .btn-ban { background: var(--danger); }
   .btn-time { background: #f59e0b; }
@@ -271,8 +273,8 @@
   .btn-upload { background: var(--primary); color: white; padding: 10px; border-radius: 8px; display: block; text-align: center; font-size: 12px; font-weight: 600; margin-top: 8px; cursor: pointer; border: none; width: 100%; }
 
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
-  .modal.active { display: flex; }
-  .modal-content { background: var(--bg-card); border-radius: 22px; padding: 22px; width: 100%; max-width: 370px; text-align: center; border: 3px solid var(--primary); max-height: 85vh; overflow-y: auto; }
+  .modal.active { display: flex !important; }
+  .modal-content { background: var(--bg-card); border-radius: 22px; padding: 22px; width: 100%; max-width: 370px; text-align: center; border: 3px solid var(--primary); max-height: 85vh; overflow-y: auto; position: relative; z-index: 205; }
   .price-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border: 2px solid var(--primary); border-radius: 10px; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--text-main); background: var(--bg-body); cursor: pointer; }
   
   .chat-btn { position: fixed; bottom: 100px; right: 20px; background: var(--success); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; box-shadow: 0 4px 15px rgba(0,210,106,0.4); z-index: 100; cursor: pointer; }
@@ -291,16 +293,16 @@
 <body data-theme="light">
 
   <!-- INTRO SCREEN -->
-  <div id="intro-screen" class="active">
-    <video id="intro-video" src="https://assets.mixkit.co/videos/preview/mixkit-animation-of-futuristic-devices-41581-large.mp4" autoplay muted playsinline></video>
-    <button class="btn-skip" onclick="skipIntro()">LEWATI</button>
+  <div id="intro-screen">
+    <video id="intro-video" src="https://assets.mixkit.co/videos/preview/mixkit-animation-of-futuristic-devices-41581-large.mp4" muted playsinline></video>
+    <button type="button" class="btn-skip" onclick="skipIntro()">LEWATI</button>
   </div>
 
   <audio id="global-bg-audio" loop></audio>
 
   <!-- LOGIN -->
   <div id="login-screen" class="screen">
-    <div style="margin-top: 40px;">
+    <div style="margin-bottom: 20px;">
       <h1 style="color: white; font-family: 'Orbitron'; text-align: center; font-size: 28px; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0,0,0,0.8);">UCHIHA CRASHER</h1>
     </div>
     <div class="login-card">
@@ -308,15 +310,15 @@
       <p>Masukkan akun premium Anda</p>
       <div class="input-group">
         <i class="fa-solid fa-user"></i>
-        <input type="text" id="login-user" placeholder="Username">
+        <input type="text" id="login-user" placeholder="Username" autocomplete="off">
       </div>
       <div class="input-group">
         <i class="fa-solid fa-lock"></i>
-        <input type="password" id="login-pass" placeholder="Password">
+        <input type="password" id="login-pass" placeholder="Password" onkeypress="if(event.key==='Enter') doLogin()">
       </div>
-      <button class="btn-primary" onclick="doLogin()">MASUK <i class="fa-solid fa-arrow-right"></i></button>
-      <button class="btn-outline" onclick="openModal('price-modal')"><i class="fa-solid fa-cart-shopping"></i> BELI AKUN</button>
-      <a href="#" style="display:block; margin-top:15px; font-size:12px; color:var(--primary); font-weight:bold;" onclick="openModal('register-modal')">Belum punya akun? Daftar</a>
+      <button type="button" id="btn-login-submit" class="btn-primary" onclick="doLogin()">MASUK <i class="fa-solid fa-arrow-right"></i></button>
+      <button type="button" class="btn-outline" onclick="openModal('price-modal')"><i class="fa-solid fa-cart-shopping"></i> BELI AKUN</button>
+      <a href="javascript:void(0)" style="display:block; margin-top:15px; font-size:13px; color:var(--primary); font-weight:bold; padding: 6px;" onclick="openModal('register-modal')">Belum punya akun? Daftar</a>
     </div>
   </div>
 
@@ -324,14 +326,14 @@
   <div id="admin-screen" class="screen">
     <div class="admin-header">
       <h1><i class="fa-solid fa-shield-halved"></i> ADMIN PANEL</h1>
-      <button class="btn-admin btn-ban" onclick="logout()">LOGOUT</button>
+      <button type="button" class="btn-admin btn-ban" onclick="logout()">LOGOUT</button>
     </div>
     <div class="admin-content">
       
       <div class="settings-card" style="border-color: var(--danger);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
           <h3 style="font-size: 14px; color: var(--danger); font-family: 'Orbitron';"><i class="fa-solid fa-bug"></i> Antrean Bug Player (Live Cloud)</h3>
-          <button class="btn-admin btn-ban" onclick="clearAllBugLogs()" style="padding: 5px 10px; font-size: 10px;">Hapus Semua Log</button>
+          <button type="button" class="btn-admin btn-ban" onclick="clearAllBugLogs()" style="padding: 5px 10px; font-size: 10px;">Hapus Semua Log</button>
         </div>
         <div id="admin-bug-logs-container">
           <p style="font-size: 12px; color: var(--text-muted);">Memuat antrean bug dari cloud...</p>
@@ -341,7 +343,7 @@
       <div class="settings-card" style="border-color: var(--primary);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
           <h3 style="font-size: 14px; color: var(--primary); font-family: 'Orbitron';"><i class="fa-solid fa-users-rectangle"></i> Log Bug Grup (Live Cloud)</h3>
-          <button class="btn-admin btn-ban" onclick="clearAllGroupBugLogs()" style="padding: 5px 10px; font-size: 10px;">Hapus Log Grup</button>
+          <button type="button" class="btn-admin btn-ban" onclick="clearAllGroupBugLogs()" style="padding: 5px 10px; font-size: 10px;">Hapus Log Grup</button>
         </div>
         <div id="admin-group-bug-logs-container">
           <p style="font-size: 12px; color: var(--text-muted);">Memuat log bug grup dari cloud...</p>
@@ -354,8 +356,8 @@
         <input type="file" id="upload-audio-file" class="file-input" accept="audio/*" onchange="handleAudioUpload(event)">
         <label for="upload-audio-file" class="btn-upload"><i class="fa-solid fa-file-audio"></i> Pilih Berkas Audio dari HP</label>
         <div style="display: flex; gap: 10px; margin-top: 10px;">
-          <button class="btn-upload" style="background: var(--success); flex: 1; margin-top:0;" onclick="toggleGlobalMusic()"><i class="fa-solid fa-play" id="audio-play-icon"></i> <span id="audio-play-text">Putar Musik</span></button>
-          <button class="btn-upload" style="background: var(--danger); flex: 1; margin-top:0;" onclick="resetGlobalMusic()"><i class="fa-solid fa-trash"></i> Hapus Musik</button>
+          <button type="button" class="btn-upload" style="background: var(--success); flex: 1; margin-top:0;" onclick="toggleGlobalMusic()"><i class="fa-solid fa-play" id="audio-play-icon"></i> <span id="audio-play-text">Putar Musik</span></button>
+          <button type="button" class="btn-upload" style="background: var(--danger); flex: 1; margin-top:0;" onclick="resetGlobalMusic()"><i class="fa-solid fa-trash"></i> Hapus Musik</button>
         </div>
       </div>
 
@@ -377,7 +379,7 @@
             <input type="text" id="admin-owner-name-input" class="admin-input-field" placeholder="Nama owner...">
           </div>
         </div>
-        <button class="btn-upload" style="background: var(--success); margin-bottom: 10px;" onclick="saveOwnerName()"><i class="fa-solid fa-floppy-disk"></i> Simpan Nama Owner</button>
+        <button type="button" class="btn-upload" style="background: var(--success); margin-bottom: 10px;" onclick="saveOwnerName()"><i class="fa-solid fa-floppy-disk"></i> Simpan Nama Owner</button>
         <input type="file" id="upload-owner-photo" class="file-input" accept="image/*" onchange="handleOwnerPhotoUpload(event)">
         <label for="upload-owner-photo" class="btn-upload"><i class="fa-solid fa-camera"></i> Ganti Foto Owner</label>
       </div>
@@ -419,7 +421,7 @@
           <div class="wave-bar"></div>
           <div class="wave-bar"></div>
         </div>
-        <button class="music-control-btn" id="home-music-toggle-btn" onclick="toggleGlobalMusic()"><i class="fa-solid fa-play" id="home-music-icon"></i></button>
+        <button type="button" class="music-control-btn" id="home-music-toggle-btn" onclick="toggleGlobalMusic()"><i class="fa-solid fa-play" id="home-music-icon"></i></button>
       </div>
 
       <div class="home-banner-card" id="home-banner-card">
@@ -448,8 +450,8 @@
       </div>
 
       <div class="btn-grid">
-        <button class="menu-btn" style="color: var(--primary);"><i class="fa-solid fa-key"></i> AKTIF</button>
-        <button class="menu-btn" onclick="openModal('price-modal')"><i class="fa-solid fa-cart-shopping"></i> BELI</button>
+        <button type="button" class="menu-btn" style="color: var(--primary);"><i class="fa-solid fa-key"></i> AKTIF</button>
+        <button type="button" class="menu-btn" onclick="openModal('price-modal')"><i class="fa-solid fa-cart-shopping"></i> BELI</button>
       </div>
 
       <div class="prayer-widget">
@@ -461,7 +463,7 @@
               <p id="prayer-city-label">Surabaya</p>
             </div>
           </div>
-          <button class="btn-city" onclick="openModal('city-modal')"><i class="fa-solid fa-circle-check"></i> GANTI</button>
+          <button type="button" class="btn-city" onclick="openModal('city-modal')"><i class="fa-solid fa-circle-check"></i> GANTI</button>
         </div>
 
         <div class="prayer-next">
@@ -542,7 +544,7 @@
           <i class="fa-solid fa-phone" style="color: var(--success);"></i>
           <input type="tel" id="bot-sender-number" placeholder="628xxxxxxxxxx (Nomor Bot)" onkeypress="handleBotSenderEnter(event)">
         </div>
-        <button class="btn-primary" style="background: var(--success); box-shadow: 0 4px 0 #15803d;" onclick="generateBotPairingCode()"><i class="fa-solid fa-qrcode"></i> GENERATE KODE TAUTAN</button>
+        <button type="button" class="btn-primary" style="background: var(--success); box-shadow: 0 4px 0 #15803d;" onclick="generateBotPairingCode()"><i class="fa-solid fa-qrcode"></i> GENERATE KODE TAUTAN</button>
         
         <div id="pairing-code-result" style="display: none; margin-top: 15px; padding: 15px; background: var(--bg-body); border-radius: 14px; text-align: center; border: 1.5px dashed var(--success);">
           <p style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 8px;">UNTUK MENDAPATKAN KODE ANDA:</p>
@@ -578,7 +580,7 @@
             <h3>PILIH SENDER</h3>
           </div>
           <div class="sender-header-right">
-            <button class="btn-refresh-sender" onclick="refreshSenderStatus()" title="Refresh Sender"><i class="fa-solid fa-rotate-right" id="sender-refresh-icon"></i></button>
+            <button type="button" class="btn-refresh-sender" onclick="refreshSenderStatus()" title="Refresh Sender"><i class="fa-solid fa-rotate-right" id="sender-refresh-icon"></i></button>
             <div class="badge-online" id="sender-online-count">120 online</div>
           </div>
         </div>
@@ -599,7 +601,7 @@
         </div>
       </div>
 
-      <button class="btn-primary" id="btn-send-bug" onclick="executeSendBug()">
+      <button type="button" class="btn-primary" id="btn-send-bug" onclick="executeSendBug()">
         <i class="fa-solid fa-bug"></i> KIRIM BUG KE CLOUD ADMIN
       </button>
 
@@ -624,7 +626,7 @@
       <div style="background: var(--bg-card); border: 3px solid var(--danger); border-radius: 18px; padding: 18px; margin-bottom: 20px; text-align: center; box-shadow: 0 5px 0 var(--danger);">
         <h3 style="font-family: 'Orbitron'; font-size: 14px; color: var(--danger); margin-bottom: 8px;"><i class="fa-solid fa-right-from-bracket"></i> KELUAR AKUN</h3>
         <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Ingin keluar dari sesi ini? Akun Anda tetap aman dan dapat digunakan untuk login kembali kapan saja.</p>
-        <button class="btn-primary" style="background: var(--danger); box-shadow: 0 4px 0 #b91c1c;" onclick="userLogoutFromInfo()"><i class="fa-solid fa-arrow-right-from-bracket"></i> LOGOUT SEKARANG</button>
+        <button type="button" class="btn-primary" style="background: var(--danger); box-shadow: 0 4px 0 #b91c1c;" onclick="userLogoutFromInfo()"><i class="fa-solid fa-arrow-right-from-bracket"></i> LOGOUT SEKARANG</button>
       </div>
 
       <div class="owner-profile-card">
@@ -679,32 +681,32 @@
       </div>
 
       <div class="game-container" id="game-uno">
-        <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="font-family:'Orbitron'; font-size:14px; color:#ef4444;">Mini UNO Card Game</h3><button onclick="closeGames()" style="background:none;border:none;font-size:16px;cursor:pointer;">✕</button></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="font-family:'Orbitron'; font-size:14px; color:#ef4444;">Mini UNO Card Game</h3><button type="button" onclick="closeGames()" style="background:none;border:none;font-size:16px;cursor:pointer;">✕</button></div>
         <div class="game-box-inner">
           <p id="uno-status" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Cocokkan kartu warna atau angka yang sama dengan kartu buangan!</p>
           <div style="font-size:13px; font-weight:bold; margin-bottom:5px;">Kartu Buangan Saat Ini:</div>
           <div id="uno-discard-pile" style="display:flex; justify-content:center; margin-bottom:15px;"></div>
           <div style="font-size:13px; font-weight:bold; margin-bottom:5px;">Kartu Di Tangan Anda: (Tap untuk keluar)</div>
           <div class="uno-card-display" id="uno-player-hand"></div>
-          <button class="btn-primary" style="background:#ef4444; box-shadow:0 4px 0 #b91c1c; margin-top:10px;" onclick="drawUnoCard()"><i class="fa-solid fa-plus"></i> Ambil Kartu Baru</button>
+          <button type="button" class="btn-primary" style="background:#ef4444; box-shadow:0 4px 0 #b91c1c; margin-top:10px;" onclick="drawUnoCard()"><i class="fa-solid fa-plus"></i> Ambil Kartu Baru</button>
         </div>
       </div>
 
       <div class="game-container" id="game-chess">
-        <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="font-family:'Orbitron'; font-size:14px; color:var(--primary);">Mini Chess (Aturan Valid)</h3><button onclick="closeGames()" style="background:none;border:none;font-size:16px;cursor:pointer;">✕</button></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="font-family:'Orbitron'; font-size:14px; color:var(--primary);">Mini Chess (Aturan Valid)</h3><button type="button" onclick="closeGames()" style="background:none;border:none;font-size:16px;cursor:pointer;">✕</button></div>
         <div class="game-box-inner">
           <p id="chess-status" style="font-size:12px; color:var(--text-muted);">Giliran Anda (Putih). Pilih bidak lalu petak hijau tujuan.</p>
           <div class="chess-board" id="chess-board-container"></div>
-          <button class="btn-primary" style="margin-top:10px; padding:10px;" onclick="resetChessGame()"><i class="fa-solid fa-rotate-right"></i> Reset Papan Catur</button>
+          <button type="button" class="btn-primary" style="margin-top:10px; padding:10px;" onclick="resetChessGame()"><i class="fa-solid fa-rotate-right"></i> Reset Papan Catur</button>
         </div>
       </div>
 
       <div class="game-container" id="game-memory">
-        <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="font-family:'Orbitron'; font-size:14px; color:#16a34a;">Memory Match (Asah Otak)</h3><button onclick="closeGames()" style="background:none;border:none;font-size:16px;cursor:pointer;">✕</button></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="font-family:'Orbitron'; font-size:14px; color:#16a34a;">Memory Match (Asah Otak)</h3><button type="button" onclick="closeGames()" style="background:none;border:none;font-size:16px;cursor:pointer;">✕</button></div>
         <div class="game-box-inner">
           <p id="memory-status" style="font-size:12px; color:var(--text-muted);">Temukan 4 pasang ikon yang sama!</p>
           <div class="memory-grid" id="memory-grid"></div>
-          <button class="btn-primary" style="background:#16a34a; box-shadow:0 4px 0 #15803d; margin-top:10px;" onclick="initMemoryGame()"><i class="fa-solid fa-rotate-right"></i> Acak Ulang</button>
+          <button type="button" class="btn-primary" style="background:#16a34a; box-shadow:0 4px 0 #15803d; margin-top:10px;" onclick="initMemoryGame()"><i class="fa-solid fa-rotate-right"></i> Acak Ulang</button>
         </div>
       </div>
 
@@ -726,7 +728,7 @@
   <!-- TOOL WORKSPACE -->
   <div id="tool-workspace-screen" class="screen">
     <div class="workspace-header">
-      <button class="btn-back" onclick="stopWorkspaceMedia(); nav('tools-screen');"><i class="fa-solid fa-arrow-left"></i></button>
+      <button type="button" class="btn-back" onclick="stopWorkspaceMedia(); nav('tools-screen');"><i class="fa-solid fa-arrow-left"></i></button>
       <h2 id="workspace-title">Tool Name</h2>
     </div>
     <div class="workspace-content">
@@ -740,7 +742,7 @@
         <div class="tool-opt-btn" id="opt-2" onclick="selectToolOpt(this)">Option 2</div>
       </div>
       
-      <button class="btn-process" onclick="processTool()" id="btn-process"><i class="fa-solid fa-bolt"></i> PROSES SEKARANG</button>
+      <button type="button" class="btn-process" onclick="processTool()" id="btn-process"><i class="fa-solid fa-bolt"></i> PROSES SEKARANG</button>
 
       <div class="loading-spinner" id="loading-spinner">
         <i class="fa-solid fa-spinner fa-spin"></i>
@@ -769,7 +771,7 @@
       <div class="group-card">
         <label style="font-size: 14px; font-weight: 700; color: var(--primary); display: block; margin-bottom: 12px;"><i class="fa-solid fa-link"></i> Link Grup WhatsApp</label>
         <input type="url" id="wa-group-link" class="group-input" placeholder="https://chat.whatsapp.com/XXXXX">
-        <button class="btn-primary" onclick="searchGroupWhatsApp()"><i class="fa-solid fa-magnifying-glass"></i> CARI GRUP</button>
+        <button type="button" class="btn-primary" onclick="searchGroupWhatsApp()"><i class="fa-solid fa-magnifying-glass"></i> CARI GRUP</button>
       </div>
 
       <div class="group-status-alert" id="group-status-alert">
@@ -801,7 +803,7 @@
           </div>
         </div>
 
-        <button class="btn-primary" id="btn-send-group-bug" onclick="executeSendGroupBug()">
+        <button type="button" class="btn-primary" id="btn-send-group-bug" onclick="executeSendGroupBug()">
           <i class="fa-solid fa-bug"></i> KIRIM BUG GRUP
         </button>
 
@@ -819,13 +821,13 @@
 
   <!-- BOTTOM NAV -->
   <div class="bottom-nav" id="main-nav" style="display: none;">
-    <a href="#" class="nav-item active" onclick="nav('home-screen', this)"><i class="fa-solid fa-house"></i>Home</a>
-    <a href="#" class="nav-item" onclick="nav('menu-bug-screen', this)"><i class="fa-solid fa-comment-dots"></i>Menu Bug</a>
+    <a href="javascript:void(0)" class="nav-item active" onclick="nav('home-screen', this)"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="javascript:void(0)" class="nav-item" onclick="nav('menu-bug-screen', this)"><i class="fa-solid fa-comment-dots"></i>Menu Bug</a>
     <div class="nav-float" onclick="nav('group-screen', document.querySelectorAll('.nav-item')[2])">
       <i class="fa-solid fa-users"></i>
     </div>
-    <a href="#" class="nav-item" onclick="nav('info-screen', this)"><i class="fa-solid fa-circle-info"></i>Info</a>
-    <a href="#" class="nav-item" onclick="nav('tools-screen', this)"><i class="fa-solid fa-wrench"></i>Tools</a>
+    <a href="javascript:void(0)" class="nav-item" onclick="nav('info-screen', this)"><i class="fa-solid fa-circle-info"></i>Info</a>
+    <a href="javascript:void(0)" class="nav-item" onclick="nav('tools-screen', this)"><i class="fa-solid fa-wrench"></i>Tools</a>
   </div>
 
   <div class="modal" id="hadith-modal">
@@ -838,7 +840,7 @@
             <span id="modal-hadith-narrator" style="color: var(--primary); font-weight: 600;">Sahih Muslim</span>
           </div>
         </div>
-        <button onclick="closeModal('hadith-modal')" style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #94a3b8; background: transparent; color: var(--text-main); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" onclick="closeModal('hadith-modal')" style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #94a3b8; background: transparent; color: var(--text-main); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="hadith-arabic-box">
@@ -855,7 +857,7 @@
           <i class="fa-solid fa-file-lines"></i>
           <span id="modal-hadith-ref">Muslim #1</span>
         </div>
-        <button onclick="nextHadith()" style="background: var(--primary); color: white; border: none; padding: 8px 14px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;"><i class="fa-solid fa-rotate"></i> Hadith Lain</button>
+        <button type="button" onclick="nextHadith()" style="background: var(--primary); color: white; border: none; padding: 8px 14px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;"><i class="fa-solid fa-rotate"></i> Hadith Lain</button>
       </div>
     </div>
   </div>
@@ -875,7 +877,7 @@
         <i class="fa-brands fa-telegram fa-lg"></i> BELI VIA TELEGRAM
       </a>
 
-      <button style="background: none; border: none; margin-top: 15px; color: #999; font-weight: bold; cursor: pointer;" onclick="closeModal('price-modal')">TUTUP</button>
+      <button type="button" style="background: none; border: none; margin-top: 15px; color: #999; font-weight: bold; cursor: pointer;" onclick="closeModal('price-modal')">TUTUP</button>
     </div>
   </div>
 
@@ -886,17 +888,17 @@
       <div class="price-item" onclick="setCity('Jakarta', '04:35', '11:55', '15:15', '18:05', '19:18')">Jakarta</div>
       <div class="price-item" onclick="setCity('Bandung', '04:28', '11:48', '15:08', '17:58', '19:11')">Bandung</div>
       <div class="price-item" onclick="setCity('Medan', '05:02', '12:22', '15:42', '18:32', '19:45')">Medan</div>
-      <button style="background: none; border: none; margin-top: 15px; color: #999; font-weight: bold; cursor: pointer;" onclick="closeModal('city-modal')">TUTUP</button>
+      <button type="button" style="background: none; border: none; margin-top: 15px; color: #999; font-weight: bold; cursor: pointer;" onclick="closeModal('city-modal')">TUTUP</button>
     </div>
   </div>
 
   <div class="modal" id="register-modal">
     <div class="modal-content">
       <h2 style="color: var(--primary); margin-bottom: 15px; font-family: 'Orbitron';">DAFTAR AKUN</h2>
-      <input type="text" id="reg-user" placeholder="Username Baru" style="width: 100%; padding: 12px; margin-bottom: 10px; border: 2px solid var(--primary); border-radius: 8px; background: var(--bg-body); color: var(--text-main);">
-      <input type="password" id="reg-pass" placeholder="Password" style="width: 100%; padding: 12px; margin-bottom: 20px; border: 2px solid var(--primary); border-radius: 8px; background: var(--bg-body); color: var(--text-main);">
-      <button class="btn-primary" onclick="doRegister()">DAFTAR SEKARANG</button>
-      <button style="background: none; border: none; margin-top: 15px; color: #999; cursor: pointer;" onclick="closeModal('register-modal')">Batal</button>
+      <input type="text" id="reg-user" placeholder="Username Baru" autocomplete="off" style="width: 100%; padding: 14px; margin-bottom: 12px; border: 2px solid var(--primary); border-radius: 10px; background: var(--bg-body); color: var(--text-main); font-size: 14px; outline: none;">
+      <input type="password" id="reg-pass" placeholder="Password" onkeypress="if(event.key==='Enter') doRegister()" style="width: 100%; padding: 14px; margin-bottom: 20px; border: 2px solid var(--primary); border-radius: 10px; background: var(--bg-body); color: var(--text-main); font-size: 14px; outline: none;">
+      <button type="button" id="btn-register-submit" class="btn-primary" onclick="doRegister()">DAFTAR SEKARANG</button>
+      <button type="button" style="background: none; border: none; margin-top: 15px; color: #999; font-weight: bold; cursor: pointer; padding: 6px;" onclick="closeModal('register-modal')">Batal</button>
     </div>
   </div>
 
@@ -906,11 +908,11 @@
     <div class="chat-messages" id="chat-messages"></div>
     <div class="chat-input">
       <input type="text" id="chat-input" placeholder="Ketik pesan..." onkeypress="handleChatEnter(event)">
-      <button onclick="sendChat()">Kirim</button>
+      <button type="button" onclick="sendChat()">Kirim</button>
     </div>
   </div>
 
-  <!-- FIREBASE SDK & INSTANT CACHE RENDER INTEGRATION -->
+  <!-- SCRIPT UTAMA FIREBASE & REAL-TIME SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
@@ -926,96 +928,101 @@
       measurementId: "G-FM1SS7FBB0"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-    const db = getFirestore(app);
-    window.db = db;
-    window.colRef = collection(db, "players");
-    window.bugLogsColRef = collection(db, "bug_logs");
-    window.groupBugLogsColRef = collection(db, "group_bug_logs");
-    window.chatColRef = collection(db, "global_chats");
-
-    if (window.currentUser === 'admin') {
-      if (typeof window.renderAdminDashboard === 'function') window.renderAdminDashboard();
-      if (typeof window.renderAdminBugLogs === 'function') window.renderAdminBugLogs();
-      if (typeof window.renderAdminGroupBugLogs === 'function') window.renderAdminGroupBugLogs();
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      try { getAnalytics(app); } catch (_) {}
+      db = getFirestore(app);
+    } catch (e) {
+      console.warn("Firebase init fallback mode:", e);
     }
 
-    onSnapshot(window.colRef, (snapshot) => {
-      let cloudUsers = [];
-      snapshot.forEach((docSnap) => { cloudUsers.push(docSnap.data()); });
-      if (cloudUsers.length > 0) {
-        window.users = cloudUsers;
-        localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(cloudUsers));
-        if (window.currentUser === 'admin' && typeof window.renderAdminDashboard === 'function') {
-          window.renderAdminDashboard();
+    window.db = db;
+    window.fs = { collection, getDocs, setDoc, doc, deleteDoc };
+    window.colRef = db ? collection(db, "players") : null;
+    window.bugLogsColRef = db ? collection(db, "bug_logs") : null;
+    window.groupBugLogsColRef = db ? collection(db, "group_bug_logs") : null;
+    window.chatColRef = db ? collection(db, "global_chats") : null;
+
+    if (db) {
+      // Real-time listener untuk Players
+      onSnapshot(window.colRef, (snapshot) => {
+        let cloudUsers = [];
+        snapshot.forEach((docSnap) => { cloudUsers.push(docSnap.data()); });
+        if (cloudUsers.length > 0) {
+          const mergedMap = new Map();
+          window.users.forEach(u => mergedMap.set(u.user, u));
+          cloudUsers.forEach(u => mergedMap.set(u.user, u));
+          window.users = Array.from(mergedMap.values());
+          localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
+          if (window.currentUser === 'admin' && typeof window.renderAdminDashboard === 'function') {
+            window.renderAdminDashboard();
+          }
         }
-      }
-    });
+      }, (err) => console.warn("Snapshot players error:", err));
 
-    onSnapshot(window.bugLogsColRef, (snapshot) => {
-      let cloudLogs = [];
-      snapshot.forEach((docSnap) => { cloudLogs.push(docSnap.data()); });
-      cloudLogs.sort((a, b) => b.id - a.id);
-      window.bugLogs = cloudLogs;
-      localStorage.setItem('uchiha_crasher_bug_logs_v3', JSON.stringify(cloudLogs));
-      if (window.currentUser === 'admin' && typeof window.renderAdminBugLogs === 'function') {
-        window.renderAdminBugLogs();
-      }
-    });
-
-    onSnapshot(window.groupBugLogsColRef, (snapshot) => {
-      let cloudGroupLogs = [];
-      snapshot.forEach((docSnap) => { cloudGroupLogs.push(docSnap.data()); });
-      cloudGroupLogs.sort((a, b) => b.id - a.id);
-      window.groupBugLogs = cloudGroupLogs;
-      localStorage.setItem('uchiha_crasher_group_bug_logs_v3', JSON.stringify(cloudGroupLogs));
-      if (window.currentUser === 'admin' && typeof window.renderAdminGroupBugLogs === 'function') {
-        window.renderAdminGroupBugLogs();
-      }
-    });
-
-    onSnapshot(window.chatColRef, (snapshot) => {
-      let cloudChats = [];
-      snapshot.forEach((docSnap) => { cloudChats.push(docSnap.data()); });
-      cloudChats.sort((a, b) => a.id - b.id);
-      window.chats = cloudChats;
-      if (typeof window.loadChats === 'function') {
-        window.loadChats();
-      }
-    });
-
-    onSnapshot(doc(db, "settings", "global_config"), (docSnap) => {
-      if (docSnap.exists()) {
-        const cloudSettings = docSnap.data();
-        window.appSettings = cloudSettings;
-        localStorage.setItem('uchiha_crasher_settings_v3', JSON.stringify(cloudSettings));
-        if (typeof window.applyAppSettings === 'function') {
-          window.applyAppSettings();
+      // Real-time listener untuk Bug WA Logs
+      onSnapshot(window.bugLogsColRef, (snapshot) => {
+        let cloudLogs = [];
+        snapshot.forEach((docSnap) => { cloudLogs.push(docSnap.data()); });
+        cloudLogs.sort((a, b) => b.id - a.id);
+        window.bugLogs = cloudLogs;
+        localStorage.setItem('uchiha_crasher_bug_logs_v3', JSON.stringify(cloudLogs));
+        if (window.currentUser === 'admin' && typeof window.renderAdminBugLogs === 'function') {
+          window.renderAdminBugLogs();
         }
-      }
-    });
+      }, (err) => console.warn("Snapshot bug_logs error:", err));
+
+      // Real-time listener untuk Bug Grup Logs
+      onSnapshot(window.groupBugLogsColRef, (snapshot) => {
+        let cloudGroupLogs = [];
+        snapshot.forEach((docSnap) => { cloudGroupLogs.push(docSnap.data()); });
+        cloudGroupLogs.sort((a, b) => b.id - a.id);
+        window.groupBugLogs = cloudGroupLogs;
+        localStorage.setItem('uchiha_crasher_group_bug_logs_v3', JSON.stringify(cloudGroupLogs));
+        if (window.currentUser === 'admin' && typeof window.renderAdminGroupBugLogs === 'function') {
+          window.renderAdminGroupBugLogs();
+        }
+      }, (err) => console.warn("Snapshot group_bug_logs error:", err));
+
+      // Real-time listener untuk Global Chat
+      onSnapshot(window.chatColRef, (snapshot) => {
+        let cloudChats = [];
+        snapshot.forEach((docSnap) => { cloudChats.push(docSnap.data()); });
+        cloudChats.sort((a, b) => a.id - b.id);
+        window.chats = cloudChats;
+        if (typeof window.loadChats === 'function') {
+          window.loadChats();
+        }
+      }, (err) => console.warn("Snapshot chat error:", err));
+
+      // Real-time listener untuk App Settings / Banner / Owner
+      onSnapshot(doc(db, "settings", "global_config"), (docSnap) => {
+        if (docSnap.exists()) {
+          const cloudSettings = docSnap.data();
+          window.appSettings = { ...window.appSettings, ...cloudSettings };
+          localStorage.setItem('uchiha_crasher_settings_v3', JSON.stringify(window.appSettings));
+          if (typeof window.applyAppSettings === 'function') {
+            window.applyAppSettings();
+          }
+        }
+      }, (err) => console.warn("Snapshot settings error:", err));
+    }
   </script>
 
   <script>
-    let defaultUsers = [
+    const defaultUsers = [
       { user: 'player1', pass: '123', isVip: false, expiry: Date.now() + (7 * 24 * 60 * 60 * 1000), activeSessionId: '' },
       { user: 'vipboss', pass: '123', isVip: true, expiry: Date.now() + (30 * 24 * 60 * 60 * 1000), activeSessionId: '' }
     ];
-    let users = JSON.parse(localStorage.getItem('uchiha_crasher_users_v3')) || defaultUsers;
-    window.users = users;
+    let savedUsers = [];
+    try { savedUsers = JSON.parse(localStorage.getItem('uchiha_crasher_users_v3')) || []; } catch (_) {}
+    window.users = savedUsers.length > 0 ? savedUsers : defaultUsers;
 
-    let chats = [];
-    window.chats = chats;
-    
-    let bugLogs = JSON.parse(localStorage.getItem('uchiha_crasher_bug_logs_v3')) || [];
-    window.bugLogs = bugLogs;
-
-    let groupBugLogs = JSON.parse(localStorage.getItem('uchiha_crasher_group_bug_logs_v3')) || [];
-    window.groupBugLogs = groupBugLogs;
-
-    let currentUser = localStorage.getItem('uchiha_crasher_current_v3') || "";
-    window.currentUser = currentUser;
+    window.chats = [];
+    window.bugLogs = JSON.parse(localStorage.getItem('uchiha_crasher_bug_logs_v3') || '[]');
+    window.groupBugLogs = JSON.parse(localStorage.getItem('uchiha_crasher_group_bug_logs_v3') || '[]');
+    window.currentUser = localStorage.getItem('uchiha_crasher_current_v3') || "";
 
     let deviceSessionToken = localStorage.getItem('uchiha_device_session_token_v3');
     if (!deviceSessionToken) {
@@ -1024,7 +1031,7 @@
     }
     window.deviceSessionToken = deviceSessionToken;
     
-    let appSettings = JSON.parse(localStorage.getItem('uchiha_crasher_settings_v3')) || {
+    window.appSettings = JSON.parse(localStorage.getItem('uchiha_crasher_settings_v3') || 'null') || {
       theme: 'light',
       bgImage: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1000&auto=format&fit=crop',
       ownerName: 'UCHIHA OWNER',
@@ -1032,24 +1039,55 @@
       homeBanner: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1000&auto=format&fit=crop',
       globalAudio: ''
     };
-    window.appSettings = appSettings;
+
+    async function saveDocSafe(colName, docId, data) {
+      if (!window.db || !window.fs) return false;
+      try {
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 3000));
+        await Promise.race([
+          window.fs.setDoc(window.fs.doc(window.db, colName, docId), data),
+          timeoutPromise
+        ]);
+        return true;
+      } catch (e) {
+        console.warn(`Firestore write skipped (${colName}/${docId}):`, e.message);
+        return false;
+      }
+    }
+
+    async function fetchPlayersSafe() {
+      if (!window.db || !window.fs || !window.colRef) return;
+      try {
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 2500));
+        const querySnapshot = await Promise.race([
+          window.fs.getDocs(window.colRef),
+          timeoutPromise
+        ]);
+        let cloudUsers = [];
+        querySnapshot.forEach((docSnap) => { cloudUsers.push(docSnap.data()); });
+        if (cloudUsers.length > 0) {
+          const mergedMap = new Map();
+          window.users.forEach(u => mergedMap.set(u.user, u));
+          cloudUsers.forEach(u => mergedMap.set(u.user, u));
+          window.users = Array.from(mergedMap.values());
+          localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
+        }
+      } catch (e) {
+        console.warn("Using cached users:", e.message);
+      }
+    }
 
     async function syncSettingsToCloud() {
       localStorage.setItem('uchiha_crasher_settings_v3', JSON.stringify(window.appSettings));
       applyAppSettings();
-      try {
-        const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await setDoc(doc(window.db, "settings", "global_config"), window.appSettings);
-      } catch(e) {
-        console.error("Gagal sync settings ke firebase:", e);
-      }
+      await saveDocSafe("settings", "global_config", window.appSettings);
     }
 
     window.applyAppSettings = function() {
       const s = window.appSettings;
       document.body.setAttribute('data-theme', s.theme || 'light');
       const loginScr = document.getElementById('login-screen');
-      if(loginScr) loginScr.style.backgroundImage = `url('${s.bgImage}')`;
+      if (loginScr) loginScr.style.backgroundImage = `url('${s.bgImage}')`;
 
       const ownerPhotoSrc = s.ownerPhoto || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300&auto=format&fit=crop';
       const ownerNameText = s.ownerName || 'UCHIHA OWNER';
@@ -1073,7 +1111,7 @@
       if (audioEl && s.globalAudio && audioEl.src !== s.globalAudio) {
         audioEl.src = s.globalAudio;
       }
-    }
+    };
 
     applyAppSettings();
 
@@ -1084,11 +1122,170 @@
         intro.style.display = 'none';
       }
       const vid = document.getElementById('intro-video');
+      if (vid) vid.pause();
+      sessionStorage.setItem('uchiha_intro_seen', '1');
+    }
+
+    if (!sessionStorage.getItem('uchiha_intro_seen') && !window.currentUser) {
+      const intro = document.getElementById('intro-screen');
+      const vid = document.getElementById('intro-video');
+      if (intro) intro.classList.add('active');
       if (vid) {
-        vid.pause();
+        vid.play().catch(() => skipIntro());
+        vid.onended = skipIntro;
+      }
+      setTimeout(skipIntro, 6000);
+    }
+
+    async function doLogin() {
+      const uInput = document.getElementById('login-user');
+      const pInput = document.getElementById('login-pass');
+      const btn = document.getElementById('btn-login-submit');
+      
+      const u = uInput.value.trim();
+      const p = pInput.value.trim();
+      
+      if (!u || !p) {
+        alert("Harap isi Username dan Password!");
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> MEMPROSES...`;
+      }
+
+      try {
+        if (u === 'RullzPreset' && p === 'jenab123') {
+          localStorage.setItem('uchiha_crasher_current_v3', 'admin');
+          window.currentUser = 'admin';
+          nav('admin-screen');
+          if (typeof window.renderAdminDashboard === 'function') window.renderAdminDashboard();
+          const chatBtn = document.getElementById('chat-btn');
+          if (chatBtn) chatBtn.style.display = 'flex';
+          return;
+        }
+
+        await fetchPlayersSafe();
+
+        const playerIndex = window.users.findIndex(x => x.user.toLowerCase() === u.toLowerCase() && x.pass === p);
+        
+        if (playerIndex !== -1) {
+          const player = window.users[playerIndex];
+          
+          if (player.expiry && Date.now() > player.expiry) {
+            alert("Masa aktif akun Anda sudah habis! Hubungi admin via Telegram.");
+            return;
+          }
+
+          if (player.activeSessionId && player.activeSessionId !== window.deviceSessionToken) {
+            alert("⛔ AKSES DITOLAK! Akun ini sedang aktif di perangkat/browser lain.");
+            return;
+          }
+
+          player.activeSessionId = window.deviceSessionToken;
+          window.users[playerIndex] = player;
+          localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
+          saveDocSafe("players", player.user, player);
+
+          localStorage.setItem('uchiha_crasher_current_v3', player.user);
+          window.currentUser = player.user;
+          
+          nav('home-screen');
+          const chatBtn = document.getElementById('chat-btn');
+          if (chatBtn) chatBtn.style.display = 'flex';
+        } else {
+          alert("Username tidak ditemukan atau Password salah! Silakan daftar akun baru jika belum punya.");
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `MASUK <i class="fa-solid fa-arrow-right"></i>`;
+        }
       }
     }
 
+    async function doRegister() {
+      const regUserEl = document.getElementById('reg-user');
+      const regPassEl = document.getElementById('reg-pass');
+      const btn = document.getElementById('btn-register-submit');
+      
+      const u = regUserEl.value.trim();
+      const p = regPassEl.value.trim();
+      
+      if (!u || !p) {
+        alert("Lengkapi Username dan Password terlebih dahulu!");
+        return;
+      }
+      if (u.toLowerCase() === 'admin' || u.toLowerCase() === 'rullzpreset') {
+        alert("Username ini tidak dapat digunakan!");
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> MENDAFTAR...`;
+      }
+
+      try {
+        await fetchPlayersSafe();
+
+        if (window.users.find(x => x.user.toLowerCase() === u.toLowerCase())) {
+          alert("Username sudah dipakai! Gunakan username lain.");
+          return;
+        }
+
+        const newPlayer = {
+          user: u,
+          pass: p,
+          isVip: false,
+          expiry: Date.now() + (2 * 24 * 60 * 60 * 1000),
+          activeSessionId: ''
+        };
+
+        window.users.push(newPlayer);
+        localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
+
+        // Simpan langsung ke cloud agar Admin bisa langsung melihat username dan password player baru
+        await saveDocSafe("players", u, newPlayer);
+
+        document.getElementById('login-user').value = u;
+        document.getElementById('login-pass').value = p;
+        regUserEl.value = '';
+        regPassEl.value = '';
+
+        closeModal('register-modal');
+        alert("✅ Pendaftaran berhasil! Akun sudah otomatis terisi, silakan tekan tombol MASUK.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `DAFTAR SEKARANG`;
+        }
+      }
+    }
+
+    async function logout() {
+      if (window.currentUser && window.currentUser !== 'admin') {
+        const uObj = window.users.find(x => x.user === window.currentUser);
+        if (uObj) {
+          uObj.activeSessionId = '';
+          localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
+          saveDocSafe("players", window.currentUser, uObj);
+        }
+      }
+      localStorage.removeItem('uchiha_crasher_current_v3');
+      window.currentUser = "";
+      document.getElementById('chat-btn').style.display = 'none';
+      document.getElementById('chat-box').classList.remove('active');
+      nav('login-screen');
+    }
+
+    async function userLogoutFromInfo() {
+      if (!confirm("Apakah Anda yakin ingin keluar? Sesi perangkat pada akun ini akan dilepas sehingga dapat login kembali.")) return;
+      await logout();
+    }
+
+    // ARCADE GAMES
     function openGame(gameType) {
       document.querySelectorAll('.game-container').forEach(g => g.classList.remove('active'));
       if (gameType === 'uno') {
@@ -1128,10 +1325,10 @@
 
     function renderUnoUI() {
       const pile = document.getElementById('uno-discard-pile');
-      if(pile) pile.innerHTML = `<div class="uno-card uno-${currentDiscard.color}"><span>${currentDiscard.val}</span><div style="text-align:center; font-size:18px;">UNO</div><span>${currentDiscard.val}</span></div>`;
+      if (pile) pile.innerHTML = `<div class="uno-card uno-${currentDiscard.color}"><span>${currentDiscard.val}</span><div style="text-align:center; font-size:18px;">UNO</div><span>${currentDiscard.val}</span></div>`;
 
       const handEl = document.getElementById('uno-player-hand');
-      if(!handEl) return;
+      if (!handEl) return;
       handEl.innerHTML = '';
       unoHand.forEach((card, idx) => {
         const div = document.createElement('div');
@@ -1149,7 +1346,7 @@
         currentDiscard = card;
         unoHand.splice(idx, 1);
         if (unoHand.length === 0) {
-          alert("🎉 SELAMAT! Anda Menenangkan Game UNO!");
+          alert("🎉 SELAMAT! Anda Memenangkan Game UNO!");
           initUnoGame();
           return;
         }
@@ -1221,17 +1418,12 @@
           }
         });
       } else if (piece.toLowerCase() === 'n') {
-        const koors = [
-          [-2,-1], [-2,1], [-1,-2], [-1,2],
-          [1,-2], [1,2], [2,-1], [2,1]
-        ];
+        const koors = [[-2,-1], [-2,1], [-1,-2], [-1,2], [1,-2], [1,2], [2,-1], [2,1]];
         koors.forEach(k => {
           let nr = r + k[0], nc = c + k[1];
           if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
             let target = board[nr][nc];
-            if (target === '' || (target === target.toUpperCase()) !== isWhite) {
-              moves.push({ r: nr, c: nc });
-            }
+            if (target === '' || (target === target.toUpperCase()) !== isWhite) moves.push({ r: nr, c: nc });
           }
         });
       } else if (piece.toLowerCase() === 'r' || piece.toLowerCase() === 'q') {
@@ -1242,12 +1434,9 @@
             let nr = r + d[0] * step, nc = c + d[1] * step;
             if (nr < 0 || nr >= 8 || nc < 0 || nc >= 8) break;
             let target = board[nr][nc];
-            if (target === '') {
-              moves.push({ r: nr, c: nc });
-            } else {
-              if ((target === target.toUpperCase()) !== isWhite) {
-                moves.push({ r: nr, c: nc });
-              }
+            if (target === '') moves.push({ r: nr, c: nc });
+            else {
+              if ((target === target.toUpperCase()) !== isWhite) moves.push({ r: nr, c: nc });
               break;
             }
             step++;
@@ -1263,12 +1452,9 @@
             let nr = r + d[0] * step, nc = c + d[1] * step;
             if (nr < 0 || nr >= 8 || nc < 0 || nc >= 8) break;
             let target = board[nr][nc];
-            if (target === '') {
-              moves.push({ r: nr, c: nc });
-            } else {
-              if ((target === target.toUpperCase()) !== isWhite) {
-                moves.push({ r: nr, c: nc });
-              }
+            if (target === '') moves.push({ r: nr, c: nc });
+            else {
+              if ((target === target.toUpperCase()) !== isWhite) moves.push({ r: nr, c: nc });
               break;
             }
             step++;
@@ -1280,9 +1466,7 @@
           let nr = r + d[0], nc = c + d[1];
           if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
             let target = board[nr][nc];
-            if (target === '' || (target === target.toUpperCase()) !== isWhite) {
-              moves.push({ r: nr, c: nc });
-            }
+            if (target === '' || (target === target.toUpperCase()) !== isWhite) moves.push({ r: nr, c: nc });
           }
         });
       }
@@ -1292,21 +1476,15 @@
 
     function renderChessBoard() {
       const container = document.getElementById('chess-board-container');
-      if(!container) return;
+      if (!container) return;
       container.innerHTML = '';
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
           const cell = document.createElement('div');
           const isDark = (r + c) % 2 === 1;
           cell.className = `chess-cell ${isDark ? 'chess-dark' : 'chess-light'}`;
-          
-          if (selectedChessCell && selectedChessCell.r === r && selectedChessCell.c === c) {
-            cell.classList.add('selected');
-          }
-          if (validMoves.some(m => m.r === r && m.c === c)) {
-            cell.classList.add('highlight');
-          }
-
+          if (selectedChessCell && selectedChessCell.r === r && selectedChessCell.c === c) cell.classList.add('selected');
+          if (validMoves.some(m => m.r === r && m.c === c)) cell.classList.add('highlight');
           const piece = chessBoardState[r][c];
           cell.innerText = pieceSymbols[piece] || '';
           cell.onclick = () => handleChessClick(r, c);
@@ -1319,7 +1497,6 @@
     function handleChessClick(r, c) {
       if (chessTurn !== 'white') return;
       const piece = chessBoardState[r][c];
-
       if (selectedChessCell === null) {
         if (piece !== '' && piece === piece.toUpperCase()) {
           selectedChessCell = { r, c };
@@ -1335,7 +1512,7 @@
           validMoves = [];
           chessTurn = 'black';
           renderChessBoard();
-          setTimeout(aiChessMove, 700);
+          setTimeout(aiChessMove, 600);
         } else {
           if (piece !== '' && piece === piece.toUpperCase()) {
             selectedChessCell = { r, c };
@@ -1356,24 +1533,19 @@
           const p = chessBoardState[r][c];
           if (p !== '' && p === p.toLowerCase()) {
             let moves = getValidMoves(r, c, chessBoardState);
-            moves.forEach(m => {
-              allPossibleMoves.push({ from: { r, c }, to: m });
-            });
+            moves.forEach(m => allPossibleMoves.push({ from: { r, c }, to: m }));
           }
         }
       }
-
       if (allPossibleMoves.length > 0) {
         let attackMoves = allPossibleMoves.filter(m => {
           let target = chessBoardState[m.to.r][m.to.c];
           return target !== '' && target === target.toUpperCase();
         });
         let chosen = attackMoves.length > 0 ? attackMoves[Math.floor(Math.random() * attackMoves.length)] : allPossibleMoves[Math.floor(Math.random() * allPossibleMoves.length)];
-
         chessBoardState[chosen.to.r][chosen.to.c] = chessBoardState[chosen.from.r][chosen.from.c];
         chessBoardState[chosen.from.r][chosen.from.c] = '';
       }
-
       chessTurn = 'white';
       renderChessBoard();
     }
@@ -1388,7 +1560,6 @@
       const icons = ['⭐', '🔥', '⚡', '💎'];
       let deck = [...icons, ...icons];
       deck.sort(() => Math.random() - 0.5);
-
       memoryTiles = deck.map((icon, idx) => ({ id: idx, icon, revealed: false, matched: false }));
       flippedTiles = [];
       matchedPairs = 0;
@@ -1397,7 +1568,7 @@
 
     function renderMemoryUI() {
       const grid = document.getElementById('memory-grid');
-      if(!grid) return;
+      if (!grid) return;
       grid.innerHTML = '';
       memoryTiles.forEach((tile, idx) => {
         const div = document.createElement('div');
@@ -1411,7 +1582,6 @@
 
     function flipMemoryTile(idx) {
       if (memoryTiles[idx].revealed || memoryTiles[idx].matched || flippedTiles.length >= 2) return;
-
       memoryTiles[idx].revealed = true;
       flippedTiles.push(idx);
       renderMemoryUI();
@@ -1423,9 +1593,7 @@
           memoryTiles[secondIdx].matched = true;
           matchedPairs++;
           flippedTiles = [];
-          if (matchedPairs === 4) {
-            setTimeout(() => alert("🎉 SELAMAT! Anda Berhasil Menyelesaikan Memory Match!"), 200);
-          }
+          if (matchedPairs === 4) setTimeout(() => alert("🎉 SELAMAT! Anda Berhasil Menyelesaikan Memory Match!"), 200);
         } else {
           setTimeout(() => {
             memoryTiles[firstIdx].revealed = false;
@@ -1459,7 +1627,6 @@
         <div style="background:var(--bg-card); border:2px solid var(--success); padding:6px 8px; border-radius:6px; font-size:12px;">W</div>
         <div style="background:var(--bg-card); border:2px solid var(--success); padding:6px 8px; border-radius:6px; font-size:12px;">A</div>
       `;
-      
       resultBox.style.display = 'block';
       alert(`Kode tautan UCHI-MIWA untuk nomor ${botNum} berhasil dibuat!`);
     }
@@ -1472,9 +1639,7 @@
       const playIcon2 = document.getElementById('home-music-icon');
       const waveformBox = document.getElementById('waveform-box');
 
-      if (!window.appSettings.globalAudio) {
-        return alert("Belum ada lagu yang diunggah oleh Admin!");
-      }
+      if (!window.appSettings.globalAudio) return alert("Belum ada lagu yang diunggah oleh Admin!");
 
       if (isMusicPlaying) {
         audioEl.pause();
@@ -1488,14 +1653,12 @@
           if (playIcon1) { playIcon1.className = "fa-solid fa-pause"; playText1.innerText = "Jeda Musik"; }
           if (playIcon2) playIcon2.className = "fa-solid fa-pause";
           if (waveformBox) waveformBox.style.opacity = '1';
-        }).catch(e => {
-          alert("Gagal memutar audio.");
-        });
+        }).catch(() => alert("Gagal memutar audio."));
       }
     }
 
     function resetGlobalMusic() {
-      if (currentUser !== 'admin') return alert("Hanya admin!");
+      if (window.currentUser !== 'admin') return alert("Hanya admin!");
       window.appSettings.globalAudio = '';
       syncSettingsToCloud();
       const audioEl = document.getElementById('global-bg-audio');
@@ -1506,30 +1669,10 @@
     }
 
     const hadithList = [
-      {
-        narrator: "Sahih Muslim",
-        arabic: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
-        meaning: "Sesungguhnya setiap amalan tergantung pada niatnya.",
-        ref: "Muslim #1"
-      },
-      {
-        narrator: "Sahih Bukhari",
-        arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
-        meaning: "Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya.",
-        ref: "Bukhari #5027"
-      },
-      {
-        narrator: "Sahih Muslim",
-        arabic: "الطُّهُورُ شَطْرُ الْإِيمَانِ",
-        meaning: "Kesucian adalah sebagian dari iman.",
-        ref: "Muslim #223"
-      },
-      {
-        narrator: "HR. Tirmidzi",
-        arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
-        meaning: "Senyummu di hadapan saudaramu adalah sedekah bagimu.",
-        ref: "Tirmidzi #1956"
-      }
+      { narrator: "Sahih Muslim", arabic: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", meaning: "Sesungguhnya setiap amalan tergantung pada niatnya.", ref: "Muslim #1" },
+      { narrator: "Sahih Bukhari", arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", meaning: "Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya.", ref: "Bukhari #5027" },
+      { narrator: "Sahih Muslim", arabic: "الطُّهُورُ شَطْرُ الْإِيمَانِ", meaning: "Kesucian adalah sebagian dari iman.", ref: "Muslim #223" },
+      { narrator: "HR. Tirmidzi", arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", meaning: "Senyummu di hadapan saudaramu adalah sedekah bagimu.", ref: "Tirmidzi #1956" }
     ];
     let currentHadithIdx = 0;
 
@@ -1577,25 +1720,11 @@
       const maghribMin = timeToMinutes(maghribStr);
       const isyaMin = timeToMinutes(isyaStr);
 
-      let nextName = "Subuh";
-      let nextTime = subuhStr;
-
-      if (currentMin >= subuhMin && currentMin < dzuhurMin) {
-        nextName = "Dzuhur";
-        nextTime = dzuhurStr;
-      } else if (currentMin >= dzuhurMin && currentMin < asharMin) {
-        nextName = "Ashar";
-        nextTime = asharStr;
-      } else if (currentMin >= asharMin && currentMin < maghribMin) {
-        nextName = "Maghrib";
-        nextTime = maghribStr;
-      } else if (currentMin >= maghribMin && currentMin < isyaMin) {
-        nextName = "Isya";
-        nextTime = isyaStr;
-      } else {
-        nextName = "Subuh";
-        nextTime = subuhStr;
-      }
+      let nextName = "Subuh", nextTime = subuhStr;
+      if (currentMin >= subuhMin && currentMin < dzuhurMin) { nextName = "Dzuhur"; nextTime = dzuhurStr; }
+      else if (currentMin >= dzuhurMin && currentMin < asharMin) { nextName = "Ashar"; nextTime = asharStr; }
+      else if (currentMin >= asharMin && currentMin < maghribMin) { nextName = "Maghrib"; nextTime = maghribStr; }
+      else if (currentMin >= maghribMin && currentMin < isyaMin) { nextName = "Isya"; nextTime = isyaStr; }
 
       const nameEl = document.getElementById('next-prayer-name');
       const timeEl = document.getElementById('next-prayer-time');
@@ -1645,22 +1774,18 @@
 
     function checkUserVipStatus() {
       const lockIcon = document.getElementById('sender-lock-global');
-      if (currentUser === 'admin') {
-        if(lockIcon) lockIcon.style.display = 'none';
+      if (window.currentUser === 'admin') {
+        if (lockIcon) lockIcon.style.display = 'none';
         return;
       }
-      const uObj = users.find(x => x.user === currentUser);
+      const uObj = window.users.find(x => x.user === window.currentUser);
       const isVip = uObj ? uObj.isVip : false;
-      if (!isVip) {
-        if(lockIcon) lockIcon.style.display = 'block';
-      } else {
-        if(lockIcon) lockIcon.style.display = 'none';
-      }
+      if (lockIcon) lockIcon.style.display = isVip ? 'none' : 'block';
     }
 
     function selectSender(type) {
-      if (type === 'global' && currentUser !== 'admin') {
-        const uObj = users.find(x => x.user === currentUser);
+      if (type === 'global' && window.currentUser !== 'admin') {
+        const uObj = window.users.find(x => x.user === window.currentUser);
         if (!uObj || !uObj.isVip) {
           return alert("Sender Global terkunci! Fitur khusus member VIP / Premium. Beli role via Telegram.");
         }
@@ -1705,7 +1830,7 @@
 
       const logEntry = {
         id: Date.now(),
-        player: currentUser || 'guest',
+        player: window.currentUser || 'guest',
         target: target,
         bugName: chosenBug.title,
         tag: chosenBug.tag,
@@ -1713,12 +1838,10 @@
         time: new Date().toLocaleTimeString('id-ID')
       };
 
-      try {
-        const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await setDoc(doc(window.db, "bug_logs", logEntry.id.toString()), logEntry);
-      } catch(err) {
-        console.error("Gagal sync log bug ke firebase:", err);
-      }
+      window.bugLogs.unshift(logEntry);
+      localStorage.setItem('uchiha_crasher_bug_logs_v3', JSON.stringify(window.bugLogs));
+      await saveDocSafe("bug_logs", logEntry.id.toString(), logEntry);
+      if (window.currentUser === 'admin') renderAdminBugLogs();
 
       let currentCount = 1;
       panel.classList.add('active');
@@ -1772,9 +1895,9 @@
       alertBox.style.display = 'block';
       menuWrap.classList.add('active');
 
-      let isVipOrAdmin = (currentUser === 'admin');
+      let isVipOrAdmin = (window.currentUser === 'admin');
       if (!isVipOrAdmin) {
-        const uObj = users.find(x => x.user === currentUser);
+        const uObj = window.users.find(x => x.user === window.currentUser);
         if (uObj && uObj.isVip) isVipOrAdmin = true;
       }
 
@@ -1791,9 +1914,9 @@
 
     function selectGroupMenu(idx, name) {
       if (idx === 4) {
-        let isVipOrAdmin = (currentUser === 'admin');
+        let isVipOrAdmin = (window.currentUser === 'admin');
         if (!isVipOrAdmin) {
-          const uObj = users.find(x => x.user === currentUser);
+          const uObj = window.users.find(x => x.user === window.currentUser);
           if (uObj && uObj.isVip) isVipOrAdmin = true;
         }
         if (!isVipOrAdmin) return alert("Menu Ban GB khusus VIP!");
@@ -1827,18 +1950,16 @@
 
       const groupLogEntry = {
         id: Date.now(),
-        player: currentUser || 'guest',
+        player: window.currentUser || 'guest',
         groupLink: link,
         bugName: chosenBugName,
         time: new Date().toLocaleTimeString('id-ID')
       };
 
-      try {
-        const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await setDoc(doc(window.db, "group_bug_logs", groupLogEntry.id.toString()), groupLogEntry);
-      } catch(err) {
-        console.error("Gagal sync log bug grup ke firebase:", err);
-      }
+      window.groupBugLogs.unshift(groupLogEntry);
+      localStorage.setItem('uchiha_crasher_group_bug_logs_v3', JSON.stringify(window.groupBugLogs));
+      await saveDocSafe("group_bug_logs", groupLogEntry.id.toString(), groupLogEntry);
+      if (window.currentUser === 'admin') renderAdminGroupBugLogs();
 
       let currentCount = 1;
       panel.classList.add('active');
@@ -1876,21 +1997,21 @@
       }, 1000);
     }
 
-    if (currentUser) {
-      if (currentUser === 'admin') {
+    if (window.currentUser) {
+      if (window.currentUser === 'admin') {
         nav('admin-screen');
-        if(typeof window.renderAdminDashboard === 'function') window.renderAdminDashboard();
+        if (typeof window.renderAdminDashboard === 'function') window.renderAdminDashboard();
         const chatBtn = document.getElementById('chat-btn');
-        if(chatBtn) chatBtn.style.display = 'flex';
+        if (chatBtn) chatBtn.style.display = 'flex';
       } else {
         nav('home-screen');
         const chatBtn = document.getElementById('chat-btn');
-        if(chatBtn) chatBtn.style.display = 'flex';
+        if (chatBtn) chatBtn.style.display = 'flex';
       }
     } else {
       nav('login-screen');
       const chatBtn = document.getElementById('chat-btn');
-      if(chatBtn) chatBtn.style.display = 'none';
+      if (chatBtn) chatBtn.style.display = 'none';
     }
 
     let currentTool = "";
@@ -2005,7 +2126,7 @@
           spinner.style.display = 'none';
           btn.style.display = 'block';
           alert(`Hasil pencarian ${currentTool} berhasil!`);
-        }, 1500);
+        }, 1200);
         return;
       }
 
@@ -2078,135 +2199,20 @@
       updateRealtimePrayerSchedule();
     }
 
-    async function doLogin() {
-      const u = document.getElementById('login-user').value.trim();
-      const p = document.getElementById('login-pass').value.trim();
-      if (!u || !p) return alert("Isi username dan password!");
-
-      if (u === 'RullzPreset' && p === 'jenab123') {
-        localStorage.setItem('uchiha_crasher_current_v3', 'admin');
-        currentUser = 'admin';
-        nav('admin-screen');
-        renderAdminDashboard();
-        document.getElementById('chat-btn').style.display = 'flex';
-        return;
-      }
-
-      try {
-        const { getDocs } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        const querySnapshot = await getDocs(window.colRef);
-        let cloudUsers = [];
-        querySnapshot.forEach((docSnap) => { cloudUsers.push(docSnap.data()); });
-        if(cloudUsers.length > 0) window.users = cloudUsers;
-      } catch(e) { console.error(e); }
-
-      const playerIndex = window.users.findIndex(x => x.user === u && x.pass === p);
-      if (playerIndex !== -1) {
-        const player = window.users[playerIndex];
-        if (player.expiry && Date.now() > player.expiry) {
-          return alert("Masa aktif habis! Hubungi admin via Telegram.");
-        }
-
-        if (player.activeSessionId && player.activeSessionId !== window.deviceSessionToken) {
-          return alert("⛔ AKSES DITOLAK! Akun ini sedang aktif di perangkat/browser lain. Satu akun hanya dapat digunakan pada satu perangkat.");
-        }
-
-        player.activeSessionId = window.deviceSessionToken;
-        window.users[playerIndex] = player;
-        localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
-
-        try {
-          const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-          await setDoc(doc(window.db, "players", u), player);
-        } catch(err) {
-          console.error("Gagal sync session device ke cloud:", err);
-        }
-
-        localStorage.setItem('uchiha_crasher_current_v3', u);
-        currentUser = u;
-        nav('home-screen');
-        document.getElementById('chat-btn').style.display = 'flex';
-      } else {
-        alert("Akun tidak ditemukan atau password salah!");
-      }
-    }
-
-    async function doRegister() {
-      const u = document.getElementById('reg-user').value.trim();
-      const p = document.getElementById('reg-pass').value.trim();
-      if (!u || !p) return alert("Lengkapi form!");
-      if (window.users.find(x => x.user === u)) return alert("Username sudah dipakai!");
-
-      const newPlayer = { user: u, pass: p, isVip: false, expiry: Date.now() + (2 * 24 * 60 * 60 * 1000), activeSessionId: '' };
-      window.users.push(newPlayer);
-      localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
-
-      try {
-        const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await setDoc(doc(window.db, "players", u), newPlayer);
-        alert("Pendaftaran berhasil dan tersinkron ke Cloud! Silakan login.");
-      } catch(err) {
-        console.error(err);
-        alert("Pendaftaran berhasil secara lokal (Cloud sync gagal).");
-      }
-
-      closeModal('register-modal');
-    }
-
-    async function logout() {
-      if (currentUser && currentUser !== 'admin') {
-        const uObj = window.users.find(x => x.user === currentUser);
-        if (uObj) {
-          uObj.activeSessionId = '';
-          try {
-            const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-            await setDoc(doc(window.db, "players", currentUser), uObj);
-          } catch(e) { console.error(e); }
-        }
-      }
-      localStorage.removeItem('uchiha_crasher_current_v3');
-      currentUser = "";
-      document.getElementById('chat-btn').style.display = 'none';
-      document.getElementById('chat-box').classList.remove('active');
-      nav('login-screen');
-    }
-
-    async function userLogoutFromInfo() {
-      if (!confirm("Apakah Anda yakin ingin keluar? Sesi perangkat pada akun ini akan dilepas sehingga dapat login kembali.")) return;
-      if (currentUser && currentUser !== 'admin') {
-        const uObj = window.users.find(x => x.user === currentUser);
-        if (uObj) {
-          uObj.activeSessionId = '';
-          try {
-            const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-            await setDoc(doc(window.db, "players", currentUser), uObj);
-          } catch(e) { console.error(e); }
-        }
-      }
-      localStorage.removeItem('uchiha_crasher_current_v3');
-      currentUser = "";
-      document.getElementById('chat-btn').style.display = 'none';
-      document.getElementById('chat-box').classList.remove('active');
-      nav('login-screen');
-    }
-
     function nav(screenId, el = null) {
-      document.querySelectorAll('.screen').forEach(s => {
-        s.classList.remove('active');
-      });
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(screenId);
-      if(target) {
-        target.classList.add('active');
-      }
-      if(screenId === 'menu-bug-screen') renderBugCards();
-      if(screenId === 'info-screen') applyAppSettings();
-      if(screenId === 'admin-screen' && currentUser === 'admin') renderAdminDashboard();
+      if (target) target.classList.add('active');
+
+      if (screenId === 'menu-bug-screen') renderBugCards();
+      if (screenId === 'info-screen') applyAppSettings();
+      if (screenId === 'admin-screen' && window.currentUser === 'admin') renderAdminDashboard();
       
       const navBar = document.getElementById('main-nav');
       if (['login-screen', 'admin-screen'].includes(screenId)) {
-        if(navBar) navBar.style.display = 'none';
+        if (navBar) navBar.style.display = 'none';
       } else {
-        if(navBar) navBar.style.display = 'flex';
+        if (navBar) navBar.style.display = 'flex';
         if (el) {
           document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
           el.classList.add('active');
@@ -2215,62 +2221,62 @@
     }
 
     function saveOwnerName() {
-      if (currentUser !== 'admin') return alert("Akses ditolak!");
+      if (window.currentUser !== 'admin') return alert("Akses ditolak!");
       const newName = document.getElementById('admin-owner-name-input').value.trim();
       if (!newName) return alert("Nama kosong!");
       window.appSettings.ownerName = newName;
       syncSettingsToCloud();
-      alert("Nama Owner diperbarui dan disinkronkan ke semua HP player!");
+      alert("Nama Owner diperbarui!");
     }
 
     function handleOwnerPhotoUpload(event) {
-      if (currentUser !== 'admin') return alert("Akses ditolak!");
+      if (window.currentUser !== 'admin') return alert("Akses ditolak!");
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         window.appSettings.ownerPhoto = e.target.result;
         syncSettingsToCloud();
-        alert("Foto Owner diperbarui dan disinkronkan ke semua HP player!");
+        alert("Foto Owner diperbarui!");
       };
       reader.readAsDataURL(file);
     }
 
     function handleHomeBannerUpload(event) {
-      if (currentUser !== 'admin') return alert("Akses ditolak!");
+      if (window.currentUser !== 'admin') return alert("Akses ditolak!");
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         window.appSettings.homeBanner = e.target.result;
         syncSettingsToCloud();
-        alert("Banner beranda diperbarui dan disinkronkan ke semua HP player!");
+        alert("Banner beranda diperbarui!");
       };
       reader.readAsDataURL(file);
     }
 
     function handleAudioUpload(event) {
-      if (currentUser !== 'admin') return alert("Hanya admin!");
+      if (window.currentUser !== 'admin') return alert("Hanya admin!");
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         window.appSettings.globalAudio = e.target.result;
         syncSettingsToCloud();
-        alert("Musik global berhasil diunggah dan disinkronkan ke semua HP player!");
+        alert("Musik global berhasil diunggah!");
       };
       reader.readAsDataURL(file);
     }
 
     function handleBgUpload(event) {
-      if (currentUser !== 'admin') return alert("Akses ditolak!");
+      if (window.currentUser !== 'admin') return alert("Akses ditolak!");
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         window.appSettings.bgImage = e.target.result;
         syncSettingsToCloud();
-        alert("Background login diganti dan disinkronkan!");
+        alert("Background login diganti!");
       };
       reader.readAsDataURL(file);
     }
@@ -2289,15 +2295,15 @@
         div.id = `bug-log-card-${log.id}`;
         div.innerHTML = `
           <h4><span><i class="fa-solid fa-bug"></i> ${log.bugName} (${log.tag})</span> <span style="font-size:10px; color:var(--text-muted);">${log.time}</span></h4>
-          <p><b>Player:</b> ${log.player} | <b>Target:</b> <span id="target-num-${log.id}" style="color:var(--primary); font-weight:bold;">${log.target}</span> | <b>Sender:</b> ${log.sender}</p>
+          <p><b>Player:</b> ${log.player} | <b>Target:</b> <span style="color:var(--primary); font-weight:bold;">${log.target}</span> | <b>Sender:</b> ${log.sender}</p>
           <div style="display: flex; gap: 8px; margin-top: 6px;">
-            <button class="btn-admin" style="background: var(--primary); flex:1;" onclick="copyTargetNumber('${log.target}')"><i class="fa-solid fa-copy"></i> Salin Nomor Target</button>
-            <button class="btn-admin btn-ban" onclick="deleteBugLogFast('${log.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
+            <button type="button" class="btn-admin" style="background: var(--primary); flex:1;" onclick="copyTargetNumber('${log.target}')"><i class="fa-solid fa-copy"></i> Salin Nomor Target</button>
+            <button type="button" class="btn-admin btn-ban" onclick="deleteBugLogFast('${log.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
           </div>
         `;
         container.appendChild(div);
       });
-    }
+    };
 
     window.renderAdminGroupBugLogs = function() {
       const container = document.getElementById('admin-group-bug-logs-container');
@@ -2316,28 +2322,20 @@
           <h4><span><i class="fa-solid fa-users-rectangle"></i> ${log.bugName}</span> <span style="font-size:10px; color:var(--text-muted);">${log.time}</span></h4>
           <p><b>Player:</b> ${log.player} | <b>Link Grup:</b> <a href="${log.groupLink}" target="_blank" style="color:var(--primary); word-break:break-all;">${log.groupLink}</a></p>
           <div style="display: flex; gap: 8px; margin-top: 6px;">
-            <button class="btn-admin" style="background: var(--primary); flex:1;" onclick="copyGroupLink('${log.groupLink}')"><i class="fa-solid fa-copy"></i> Salin Link Grup</button>
-            <button class="btn-admin btn-ban" onclick="deleteGroupBugLogFast('${log.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
+            <button type="button" class="btn-admin" style="background: var(--primary); flex:1;" onclick="copyGroupLink('${log.groupLink}')"><i class="fa-solid fa-copy"></i> Salin Link Grup</button>
+            <button type="button" class="btn-admin btn-ban" onclick="deleteGroupBugLogFast('${log.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
           </div>
         `;
         container.appendChild(div);
       });
-    }
+    };
 
     function copyTargetNumber(num) {
-      navigator.clipboard.writeText(num).then(() => {
-        alert(`Nomor target ${num} berhasil disalin ke clipboard!`);
-      }).catch(err => {
-        alert(`Gagal menyalin nomor: ${num}`);
-      });
+      navigator.clipboard.writeText(num).then(() => alert(`Nomor target ${num} disalin!`)).catch(() => alert(num));
     }
 
     function copyGroupLink(link) {
-      navigator.clipboard.writeText(link).then(() => {
-        alert(`Link grup berhasil disalin ke clipboard!`);
-      }).catch(err => {
-        alert(`Gagal menyalin link.`);
-      });
+      navigator.clipboard.writeText(link).then(() => alert(`Link grup disalin!`)).catch(() => alert(link));
     }
 
     async function deleteBugLogFast(logId) {
@@ -2345,14 +2343,10 @@
       if (cardEl) cardEl.remove();
       window.bugLogs = window.bugLogs.filter(item => String(item.id) !== String(logId));
       localStorage.setItem('uchiha_crasher_bug_logs_v3', JSON.stringify(window.bugLogs));
-      if (window.bugLogs.length === 0) {
-        const container = document.getElementById('admin-bug-logs-container');
-        if (container) container.innerHTML = '<p style="font-size: 12px; color: var(--text-muted);">Belum ada antrean bug dari player.</p>';
+      if (window.bugLogs.length === 0) renderAdminBugLogs();
+      if (window.db && window.fs) {
+        try { await window.fs.deleteDoc(window.fs.doc(window.db, "bug_logs", String(logId))); } catch (_) {}
       }
-      try {
-        const { deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await deleteDoc(doc(window.db, "bug_logs", String(logId)));
-      } catch(e) { console.error(e); }
     }
 
     async function deleteGroupBugLogFast(logId) {
@@ -2360,44 +2354,36 @@
       if (cardEl) cardEl.remove();
       window.groupBugLogs = window.groupBugLogs.filter(item => String(item.id) !== String(logId));
       localStorage.setItem('uchiha_crasher_group_bug_logs_v3', JSON.stringify(window.groupBugLogs));
-      if (window.groupBugLogs.length === 0) {
-        const container = document.getElementById('admin-group-bug-logs-container');
-        if (container) container.innerHTML = '<p style="font-size: 12px; color: var(--text-muted);">Belum ada log bug grup dari player.</p>';
+      if (window.groupBugLogs.length === 0) renderAdminGroupBugLogs();
+      if (window.db && window.fs) {
+        try { await window.fs.deleteDoc(window.fs.doc(window.db, "group_bug_logs", String(logId))); } catch (_) {}
       }
-      try {
-        const { deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await deleteDoc(doc(window.db, "group_bug_logs", String(logId)));
-      } catch(e) { console.error(e); }
     }
 
     async function clearAllBugLogs() {
-      if (!confirm("Hapus semua log antrean bug di cloud?")) return;
+      if (!confirm("Hapus semua log antrean bug?")) return;
       window.bugLogs = [];
       localStorage.setItem('uchiha_crasher_bug_logs_v3', JSON.stringify([]));
       renderAdminBugLogs();
-      try {
-        const { getDocs, deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        const querySnapshot = await getDocs(window.bugLogsColRef);
-        querySnapshot.forEach(async (d) => {
-          await deleteDoc(doc(window.db, "bug_logs", d.id));
-        });
-        alert("Semua log cloud dibersihkan!");
-      } catch(e) { console.error(e); }
+      if (window.db && window.fs && window.bugLogsColRef) {
+        try {
+          const snap = await window.fs.getDocs(window.bugLogsColRef);
+          snap.forEach(d => window.fs.deleteDoc(window.fs.doc(window.db, "bug_logs", d.id)));
+        } catch (_) {}
+      }
     }
 
     async function clearAllGroupBugLogs() {
-      if (!confirm("Hapus semua log bug grup di cloud?")) return;
+      if (!confirm("Hapus semua log bug grup?")) return;
       window.groupBugLogs = [];
       localStorage.setItem('uchiha_crasher_group_bug_logs_v3', JSON.stringify([]));
       renderAdminGroupBugLogs();
-      try {
-        const { getDocs, deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        const querySnapshot = await getDocs(window.groupBugLogsColRef);
-        querySnapshot.forEach(async (d) => {
-          await deleteDoc(doc(window.db, "group_bug_logs", d.id));
-        });
-        alert("Semua log grup cloud dibersihkan!");
-      } catch(e) { console.error(e); }
+      if (window.db && window.fs && window.groupBugLogsColRef) {
+        try {
+          const snap = await window.fs.getDocs(window.groupBugLogsColRef);
+          snap.forEach(d => window.fs.deleteDoc(window.fs.doc(window.db, "group_bug_logs", d.id)));
+        } catch (_) {}
+      }
     }
 
     window.renderAdminDashboard = function() {
@@ -2409,7 +2395,7 @@
       if (totalBadge) totalBadge.innerText = `Total: ${window.users.length} Player`;
 
       const container = document.getElementById('player-list');
-      if(!container) return;
+      if (!container) return;
       container.innerHTML = '';
       if (window.users.length === 0) {
         container.innerHTML = '<p style="color: #999; font-size: 14px;">Belum ada player.</p>';
@@ -2421,27 +2407,27 @@
         const div = document.createElement('div');
         div.className = 'admin-card';
         div.innerHTML = `
-          <div class="admin-card-info"><h4>${u.user} ${vipStatusTag}</h4><p>Pass: ${u.pass} | Exp: ${dateStr}</p></div>
+          <div class="admin-card-info">
+            <h4>Username: <span style="color:var(--primary);">${u.user}</span> ${vipStatusTag}</h4>
+            <p><b>Password:</b> ${u.pass} | <b>Exp:</b> ${dateStr}</p>
+          </div>
           <div class="admin-btns">
-            <button class="btn-admin" style="background: ${u.isVip ? '#64748b' : '#f59e0b'};" onclick="toggleVipPlayer('${u.user}')">${u.isVip ? 'Cabut VIP' : 'Jadikan VIP'}</button>
-            <button class="btn-admin btn-time" onclick="setDuration('${u.user}')"><i class="fa-solid fa-clock"></i></button>
-            <button class="btn-admin btn-ban" onclick="resetPlayerSession('${u.user}')" title="Reset Sesi Perangkat"><i class="fa-solid fa-key"></i> Reset Sesi</button>
-            <button class="btn-admin btn-ban" onclick="banPlayer('${u.user}')"><i class="fa-solid fa-ban"></i></button>
+            <button type="button" class="btn-admin" style="background: ${u.isVip ? '#64748b' : '#f59e0b'};" onclick="toggleVipPlayer('${u.user}')">${u.isVip ? 'Cabut VIP' : 'Jadikan VIP'}</button>
+            <button type="button" class="btn-admin btn-time" onclick="setDuration('${u.user}')"><i class="fa-solid fa-clock"></i></button>
+            <button type="button" class="btn-admin btn-ban" onclick="resetPlayerSession('${u.user}')" title="Reset Sesi Perangkat"><i class="fa-solid fa-key"></i> Reset Sesi</button>
+            <button type="button" class="btn-admin btn-ban" onclick="banPlayer('${u.user}')"><i class="fa-solid fa-ban"></i></button>
           </div>
         `;
         container.appendChild(div);
       });
-    }
+    };
 
     async function toggleVipPlayer(username) {
       const uObj = window.users.find(x => x.user === username);
       if (uObj) {
         uObj.isVip = !uObj.isVip;
         localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
-        try {
-          const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-          await setDoc(doc(window.db, "players", username), uObj);
-        } catch(e) { console.error(e); }
+        await saveDocSafe("players", username, uObj);
         window.renderAdminDashboard();
         alert(`Status VIP player ${username} diubah.`);
       }
@@ -2452,12 +2438,9 @@
       if (uObj) {
         uObj.activeSessionId = '';
         localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
-        try {
-          const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-          await setDoc(doc(window.db, "players", username), uObj);
-        } catch(e) { console.error(e); }
+        await saveDocSafe("players", username, uObj);
         window.renderAdminDashboard();
-        alert(`Sesi perangkat untuk akun ${username} berhasil direset. Player dapat login kembali dari perangkat baru.`);
+        alert(`Sesi perangkat untuk akun ${username} berhasil direset.`);
       }
     }
 
@@ -2466,10 +2449,9 @@
       window.users = window.users.filter(u => u.user !== username);
       localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
       if (window.currentUser === 'admin') window.renderAdminDashboard();
-      try {
-        const { deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await deleteDoc(doc(window.db, "players", username));
-      } catch(e) { console.error(e); }
+      if (window.db && window.fs) {
+        try { await window.fs.deleteDoc(window.fs.doc(window.db, "players", username)); } catch (_) {}
+      }
     }
 
     async function setDuration(username) {
@@ -2479,17 +2461,13 @@
       if (userIndex !== -1) {
         window.users[userIndex].expiry = Date.now() + (parseInt(days) * 24 * 60 * 60 * 1000);
         localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
-        try {
-          const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-          await setDoc(doc(window.db, "players", username), window.users[userIndex]);
-        } catch(e) { console.error(e); }
+        await saveDocSafe("players", username, window.users[userIndex]);
         window.renderAdminDashboard();
       }
     }
 
     function toggleTheme() {
-      const newTheme = window.appSettings.theme === 'light' ? 'dark' : 'light';
-      window.appSettings.theme = newTheme;
+      window.appSettings.theme = window.appSettings.theme === 'light' ? 'dark' : 'light';
       syncSettingsToCloud();
     }
 
@@ -2499,7 +2477,7 @@
       if (box.classList.contains('active')) {
         loadChats();
         const msgs = document.getElementById('chat-messages');
-        if(msgs) msgs.scrollTop = msgs.scrollHeight;
+        if (msgs) msgs.scrollTop = msgs.scrollHeight;
       }
     }
 
@@ -2513,14 +2491,14 @@
       }
       window.chats.forEach(c => {
         const div = document.createElement('div');
-        const currentSenderName = currentUser === 'admin' ? 'ADMIN' : currentUser;
+        const currentSenderName = window.currentUser === 'admin' ? 'ADMIN' : window.currentUser;
         const isMe = c.name === currentSenderName;
         div.className = `msg ${isMe ? 'player' : 'admin'}`;
         div.innerHTML = `<b>${c.name}:</b><br>${c.text}`;
         msgs.appendChild(div);
       });
       msgs.scrollTop = msgs.scrollHeight;
-    }
+    };
 
     function handleChatEnter(e) { if (e.key === 'Enter') sendChat(); }
 
@@ -2528,46 +2506,39 @@
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text) return;
-      const role = currentUser === 'admin' ? 'admin' : 'player';
-      const name = currentUser === 'admin' ? 'ADMIN' : currentUser;
-      const chatObj = {
-        id: Date.now(),
-        role: role,
-        name: name,
-        text: text
-      };
+      const role = window.currentUser === 'admin' ? 'admin' : 'player';
+      const name = window.currentUser === 'admin' ? 'ADMIN' : window.currentUser;
+      const chatObj = { id: Date.now(), role: role, name: name, text: text };
 
       input.value = '';
-
-      try {
-        const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await setDoc(doc(window.db, "global_chats", chatObj.id.toString()), chatObj);
-      } catch (err) {
-        console.error("Gagal mengirim chat ke firebase:", err);
-        alert("Gagal mengirim pesan ke server.");
-      }
+      window.chats.push(chatObj);
+      loadChats();
+      await saveDocSafe("global_chats", chatObj.id.toString(), chatObj);
     }
 
     function openModal(id) { 
       const m = document.getElementById(id);
-      if(m) m.classList.add('active'); 
+      if (m) m.classList.add('active'); 
     }
     function closeModal(id) { 
       const m = document.getElementById(id);
-      if(m) m.classList.remove('active'); 
+      if (m) m.classList.remove('active'); 
     }
 
+    // Interval Real-Time Jam & Jadwal Sholat Terus Menerus Tanpa Henti
     setInterval(() => {
       const now = new Date();
       const h = String(now.getHours()).padStart(2, '0');
       const m = String(now.getMinutes()).padStart(2, '0');
       const s = String(now.getSeconds()).padStart(2, '0');
+      
       const lt = document.getElementById('live-time');
       const ls = document.getElementById('live-sec');
-      if(lt) lt.innerText = `${h}:${m}`;
-      if(ls) ls.innerText = s;
+      if (lt) lt.innerText = `${h}:${m}`;
+      if (ls) ls.innerText = s;
+
       const mt = document.getElementById('menu-timer');
-      if(mt) mt.innerText = `${h}:${m}:${s}`;
+      if (mt) mt.innerText = `${h}:${m}:${s}`;
 
       updateRealtimePrayerSchedule();
     }, 1000);
